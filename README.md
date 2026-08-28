@@ -1,10 +1,12 @@
 # Zomato AI Data Engineering Pipeline
 
 An end-to-end data engineering project that builds a scalable analytics pipeline for Zomato-style food delivery data using **AWS S3, Snowflake, dbt, Apache Airflow, Python, OpenAI, and Streamlit**.
+
 The project demonstrates how raw operational data can be ingested, transformed, orchestrated, tested, and exposed through analytics and AI-powered applications.
 
 ## Project Architecture
 
+```text
 Raw Zomato Data
        ↓
 Amazon S3
@@ -20,7 +22,7 @@ Apache Airflow
 AI / GenAI Layer
        ↓
 Streamlit Applications
-
+```
 
 ## Tech Stack
 
@@ -60,7 +62,7 @@ Raw CSV datasets are stored in an Amazon S3 data lake.
 
 The files are organized using a folder structure such as:
 
-
+```text
 raw/
 ├── restaurants/
 ├── users/
@@ -69,7 +71,7 @@ raw/
 ├── orders/
 ├── order_items/
 └── reviews/
-
+```
 
 AWS IAM policies and Snowflake Storage Integration are used so Snowflake can securely access the S3 bucket without storing AWS credentials directly in the application.
 
@@ -79,17 +81,17 @@ Snowflake acts as the central cloud data warehouse.
 
 The project follows a layered architecture:
 
-
+```text
 RAW → STAGING → MARTS
-
+```
 
 ### RAW Layer
 
 Raw CSV files are loaded from Amazon S3 into Snowflake using:
 
-
+```sql
 COPY INTO
-
+```
 
 This layer keeps the source data close to its original structure.
 
@@ -113,9 +115,9 @@ dbt is used to transform warehouse data using modular SQL models.
 
 The project follows a medallion-style architecture:
 
-
+```text
 Bronze → Silver → Gold
-
+```
 
 ### Silver Layer
 
@@ -127,7 +129,7 @@ Contains business-ready fact tables, dimension tables, and analytical marts.
 
 Examples include:
 
-
+```text
 dim_customer
 dim_restaurants
 dim_food
@@ -135,7 +137,7 @@ dim_date
 
 fct_orders
 fact_order_items
-
+```
 
 Business marts are created for areas such as:
 
@@ -179,7 +181,7 @@ Apache Airflow orchestrates the complete pipeline.
 
 The DAG coordinates tasks such as:
 
-
+```text
 Load Raw Data
       ↓
 Run dbt Models
@@ -189,7 +191,7 @@ Run Data Quality Tests
 Enrich Reviews with AI
       ↓
 Build AI Analytics Mart
-
+```
 
 Airflow runs inside Docker containers, making the orchestration environment reproducible.
 
@@ -199,25 +201,25 @@ Customer reviews are processed using an LLM to convert unstructured review text 
 
 For example:
 
-
+```text
 Customer Review
        ↓
 OpenAI LLM
        ↓
 Sentiment + Topic
-
+```
 
 The resulting structured fields can be stored in Snowflake and analyzed alongside traditional warehouse data.
 
 Examples include:
 
-
+```text
 Sentiment: Positive
 Topic: Delivery
 
 Sentiment: Negative
 Topic: Food Quality
-
+```
 
 ## 8. RAG — Chat With Customer Reviews
 
@@ -227,7 +229,7 @@ Customer reviews are converted into embeddings.
 
 When a user asks a question, the application retrieves relevant reviews and provides them as context to the LLM.
 
-
+```text
 User Question
       ↓
 Embedding Search
@@ -237,7 +239,7 @@ Relevant Reviews
 LLM
       ↓
 Grounded Answer
-
+```
 
 This allows users to ask questions such as:
 
@@ -253,6 +255,7 @@ The project includes a natural-language interface for querying the Snowflake war
 
 For example:
 
+```text
 User:
 Which city generated the highest revenue?
 
@@ -267,7 +270,7 @@ Snowflake executes query
         ↓
 
 Results displayed to user
-
+```
 
 A validation layer restricts the generated SQL to safe read-only queries.
 
@@ -302,7 +305,7 @@ This project helped me gain hands-on experience with:
 
 ## Repository Structure
 
-
+```text
 zomato-ai-data-engineering-pipeline/
 
 ├── ai/
@@ -333,7 +336,7 @@ zomato-ai-data-engineering-pipeline/
 │
 └── docs/
     └── architecture.png
-
+```
 
 ## Skills Demonstrated
 
@@ -358,3 +361,5 @@ Through this project, I gained practical experience designing an end-to-end data
 The project helped me understand how data moves from raw source files through cloud storage, data warehousing, transformation, testing, orchestration, and finally into analytics and AI applications.
 
 It also gave me hands-on exposure to designing scalable transformations for large datasets and integrating LLM capabilities with structured enterprise data.
+
+
